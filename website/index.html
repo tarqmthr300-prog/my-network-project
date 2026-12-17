@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة وتقسيم الشبكات</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🌐 حاسبة الشبكات</h1>
+    
+    <input type="text" id="ip" placeholder="مثال: 178.168.0.0" value="178.168.0.0">
+    <input type="number" id="cidr" placeholder="CIDR" value="16" min="1" max="30">
+    
+    <label>كم شبكة تريد؟</label>
+    <select id="subnetsCount">
+      <option value="2">2 شبكات</option>
+      <option value="4">4 شبكات</option>
+      <option value="8" selected>8 شبكات</option>
+      <option value="16">16 شبكة</option>
+    </select>
+
+    <button onclick="calc()">احسب وقسم</button>
+
+    <div id="result" class="result" style="display:none;">
+      <h3>الشبكة الأصلية</h3>
+      <div class="row"><span>الشبكة:</span> <b id="r-network"></b></div>
+      <div class="row"><span>الماسك الأصلي:</span> <b id="r-mask"></b></div>
+      <div class="row"><span>الماسك الجديد:</span> <b id="r-newmask"></b></div>
+      <div class="row"><span>عدد الأجهزة لكل شبكة فرعية:</span> <b id="r-hosts"></b></div>
+    </div>
+
+    <div id="subnetsTable" style="display:none;">
+      <h3>الشبكات الفرعية</h3>
+      <table>
+        <tr><th>#</th><th>الشبكة</th><th>من</th><th>إلى</th><th>برودكاست</th></tr>
+        <tbody id="subnetsBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
